@@ -1,4 +1,4 @@
-/* ===== common.js: code shared by home.html and index.html =====
+/* ===== common.js: code shared by index.html and results.html =====
    Loaded BEFORE the page script (home.js / main.js). Keeping shared behaviour in
    one file means a fix (e.g. to form validation) only has to be made once. */
 

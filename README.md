@@ -6,14 +6,15 @@ Student prototype built for UED100 User Experience Design. Not affiliated with Q
 - **Wireframes / mockups (Figma):** https://www.figma.com/design/o447Yr2SmH4uaUm27C4Scl/Untitled?node-id=1-9409&t=f50xYJsKXvN6dyWB-1 (exported PNGs are in `docs/wireframes/`)
 - **Testing log:** `docs/testing-log.md`
 
+
 ## How to run
-Open `home.html` in a browser (no build step or server needed). "Search flights" opens `index.html` (the results page).
+Open `index.html` in a browser (no build step or server needed). "Search flights" opens `results.html` (the results page).
 
 ## Folder structure
 | Path | Purpose |
 |---|---|
-| `home.html`, `css/home.css`, `js/home.js` | Home page: search panel, sample results, promotions, contact form |
-| `index.html`, `css/style.css`, `js/main.js` | Flight results page: date strip, filters, sorting, fare selection, cart bar |
+| `index.html`, `css/home.css`, `js/home.js` | Home page: search panel, sample results, promotions, contact form |
+| `results.html`, `css/style.css`, `js/main.js` | Flight results page: date strip, filters, sorting, fare selection, cart bar |
 | `js/common.js` | Code shared by both pages: responsive menu, contact form validation, Express Checkout toggle, placeholder-link messages |
 | `assets/` | Images, icons and logo (lazy-loaded below the fold) |
 | `docs/` | Wireframes and testing evidence |

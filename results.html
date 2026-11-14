@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flights | Qantas Booking Prototype</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Icon set reused with <use href="#id"> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 19h18M4 14l16-5-2-3-6 3-5-2-1 1 3 3-5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="currentColor"/><circle cx="7" cy="8" r="1.6" fill="#fff"/></symbol>
+    </svg>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Feature 1: Sticky header with live fare summary (Flexbox) + responsive menu -->
+    <header class="qantas-header sticky-header">
+        <a class="logo-container" href="index.html"><img src="assets/qantas-logo.png" alt="Qantas home" width="120"></a>
+        <nav aria-label="Flight Summary">
+            <ul class="flight-summary-flex">
+                <li>SYD to MEL</li>
+                <li id="summary-date">Fri 20 Nov</li>
+                <li class="price-total" id="summary-total">Total: $0</li>
+            </ul>
+        </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <a class="btn-login proto-link" href="#">Log in</a>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#results">Flights</a></li>
+                <li><a href="#ancillary-upsell">Hotels &amp; cars</a></li>
+                <li><a href="#contact">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Flights</h1>
+
+        <div class="route-title">
+            <span class="route-icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <h2>Sydney (Kingsford Smith) to Melbourne (Tullamarine)</h2>
+            <a class="link-red" href="index.html#search">Change search <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></a>
+        </div>
+
+        <!-- Date strip: choosing a day updates the header and reloads results -->
+        <div class="day-wrap">
+            <button type="button" class="arrow" id="day-prev" aria-label="Previous days">&lsaquo;</button>
+            <div class="day-strip" id="day-strip">
+                <button type="button" class="day" data-label="Tue 17 Nov" aria-pressed="false"><span>Tue 17 Nov</span><strong>$313</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Wed 18 Nov" aria-pressed="false"><span>Wed 18 Nov</span><strong>$332</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Thu 19 Nov" aria-pressed="false"><span>Thu 19 Nov</span><strong>$495</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day active" data-label="Fri 20 Nov" aria-pressed="true"><span>Fri 20 Nov</span><strong>$289</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Sat 21 Nov" aria-pressed="false"><span>Sat 21 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
+                <button type="button" class="day" data-label="Sun 22 Nov" aria-pressed="false"><span>Sun 22 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
+                <button type="button" class="day" data-label="Mon 23 Nov" aria-pressed="false"><span>Mon 23 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
+            </div>
+            <button type="button" class="arrow" id="day-next" aria-label="Next days">&rsaquo;</button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+            <label>Cabin: <select id="cabin"><option>All</option><option>Economy</option><option>Business</option></select></label>
+            <span>Filter:</span>
+            <div class="pills" id="filter-pills">
+                <button type="button" aria-pressed="false">Price</button>
+                <button type="button" aria-pressed="false">Time</button>
+                <button type="button" aria-pressed="false">Stops</button>
+                <button type="button" aria-pressed="false">Duration</button>
+                <button type="button" aria-pressed="false">Airline</button>
+            </div>
+            <button type="button" class="link-red link-btn" id="clear-all">Clear All</button>
+        </div>
+
+        <!-- Sort / promo / show -->
+        <div class="sort-bar">
+            <label>Sort: <select id="sort"><option value="rec">Recommended</option><option value="price">Lowest price</option><option value="time">Earliest departure</option></select></label>
+            <button type="button" class="promo"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span class="link-red">Add a Promo code</span></button>
+            <div class="show" id="show-toggle"><span>Show:</span>
+                <button type="button" class="active" aria-pressed="true">All Flights</button>
+                <button type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg> Rewards</button>
+            </div>
+        </div>
+
+        <!-- Feature 2: flight results with skeleton loaders -->
+        <section id="results" class="results">
+            <div id="flight-results" aria-live="polite">
+                <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+            </div>
+        </section>
+
+        <!-- Feature 3: Express Checkout toggle -->
+        <section class="controls-section">
+            <div class="express-toggle-container">
+                <input type="checkbox" id="express-checkout">
+                <label for="express-checkout"><strong>Express Checkout:</strong> Skip hotels &amp; car hire for faster booking.</label>
+            </div>
+        </section>
+
+        <section id="ancillary-upsell" class="ancillary-section">
+            <h3>Enhance Your Trip</h3>
+            <div class="anc-grid">
+                <div class="ancillary-card"><img class="anc-photo" src="assets/icon-hotels.png" alt="" loading="lazy"><strong>Add Hotel</strong><span>+ $150/night</span></div>
+                <div class="ancillary-card"><img class="anc-photo" src="assets/car.svg" alt="" loading="lazy"><strong>Add Car Hire</strong><span>+ $65/day</span></div>
+            </div>
+        </section>
+
+        <!-- Contact us form: validated in js/main.js (no data is sent anywhere) -->
+        <section id="contact" class="contact-section">
+            <h3>Contact us</h3>
+            <form id="contact-form" novalidate>
+                <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required><p class="error" id="name-error" role="alert"></p></div>
+                <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required><p class="error" id="email-error" role="alert"></p></div>
+                <div class="field"><label for="topic">What is your enquiry about?</label>
+                    <select id="topic" name="topic" aria-describedby="topic-error" required><option value="">Choose a topic</option><option>Change a booking</option><option>Baggage</option><option>Feedback</option></select>
+                    <p class="error" id="topic-error" role="alert"></p></div>
+                <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" aria-describedby="message-error" required></textarea><p class="error" id="message-error" role="alert"></p></div>
+                <button type="submit" class="btn-red">Send message</button>
+                <p class="form-success" id="form-success" role="status"></p>
+            </form>
+        </section>
+        <p class="legal">Student prototype for UED100. Not affiliated with Qantas Airways. Flight data is sample data.</p>
+    </main>
+
+    <!-- Bottom cart bar -->
+    <div class="about-panel" id="about-panel" hidden>Prices are per adult, in AUD, and are sample data for this prototype.</div>
+    <footer class="cart-bar">
+        <a class="start-again" href="index.html">&lsaquo; Start again</a>
+        <button type="button" class="about-tab" id="about-tab" aria-expanded="false" aria-controls="about-panel">About our prices &#8963;</button>
+        <div class="cart"><span aria-hidden="true">&#128722;</span> <strong id="cart-total">$0</strong> AUD</div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

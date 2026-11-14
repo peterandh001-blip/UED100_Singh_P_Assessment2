@@ -3,97 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flights | Qantas Booking Prototype</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Qantas Booking Prototype</title>
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-    <!-- Icon set reused with <use href="#id"> -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 19h18M4 14l16-5-2-3-6 3-5-2-1 1 3 3-5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></symbol>
-        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="currentColor"/><circle cx="7" cy="8" r="1.6" fill="#fff"/></symbol>
-    </svg>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- Feature 1: Sticky header with live fare summary (Flexbox) + responsive menu -->
+    <!-- Feature 1: Sticky header with fare summary (Flexbox) + responsive main menu -->
     <header class="qantas-header sticky-header">
-        <a class="logo-container" href="home.html"><img src="assets/qantas-logo.png" alt="Qantas home" width="120"></a>
+        <div class="logo-container">
+            <img src="assets/qantas-logo.png" alt="Qantas Logo" width="120">
+        </div>
         <nav aria-label="Flight Summary">
             <ul class="flight-summary-flex">
                 <li>SYD to MEL</li>
-                <li id="summary-date">Fri 20 Nov</li>
+                <li>Fri 20 Nov</li>
                 <li class="price-total" id="summary-total">Total: $0</li>
             </ul>
         </nav>
+        <a class="btn btn-red btn-login proto-link" href="#">Log in</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-        <a class="btn-login proto-link" href="#">Log in</a>
         <nav class="main-nav" id="main-nav" aria-label="Main">
             <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="#results">Flights</a></li>
-                <li><a href="#ancillary-upsell">Hotels &amp; cars</a></li>
-                <li><a href="#contact">Contact us</a></li>
+                <li><a href="#search">Flights</a></li>
+                <li><a href="#deals">Travel</a></li>
+                <li><a href="#discover">Shop</a></li>
+                <li><a href="#beyond">Banking &amp; Insurance</a></li>
+                <li><a href="#discover">Frequent Flyer</a></li>
+                <li><a href="#business">Qantas for Business</a></li>
+                <li><a href="#contact">Help</a></li>
             </ul>
         </nav>
     </header>
 
     <main id="main">
-        <h1>Flights</h1>
-
-        <div class="route-title">
-            <span class="route-icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
-            <h2>Sydney (Kingsford Smith) to Melbourne (Tullamarine)</h2>
-            <a class="link-red" href="home.html#search">Change search <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></a>
-        </div>
-
-        <!-- Date strip: choosing a day updates the header and reloads results -->
-        <div class="day-wrap">
-            <button type="button" class="arrow" id="day-prev" aria-label="Previous days">&lsaquo;</button>
-            <div class="day-strip" id="day-strip">
-                <button type="button" class="day" data-label="Tue 17 Nov" aria-pressed="false"><span>Tue 17 Nov</span><strong>$313</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Wed 18 Nov" aria-pressed="false"><span>Wed 18 Nov</span><strong>$332</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Thu 19 Nov" aria-pressed="false"><span>Thu 19 Nov</span><strong>$495</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day active" data-label="Fri 20 Nov" aria-pressed="true"><span>Fri 20 Nov</span><strong>$289</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Sat 21 Nov" aria-pressed="false"><span>Sat 21 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
-                <button type="button" class="day" data-label="Sun 22 Nov" aria-pressed="false"><span>Sun 22 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
-                <button type="button" class="day" data-label="Mon 23 Nov" aria-pressed="false"><span>Mon 23 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
+        <!-- Search panel -->
+        <section class="search-panel" id="search">
+            <h1>Plan your trip</h1>
+            <div class="tabs" role="group" aria-label="Booking type">
+                <button type="button" class="active" aria-pressed="true">Flights</button>
+                <button type="button" aria-pressed="false">Hotels and Airbnb</button>
+                <button type="button" aria-pressed="false">Cars</button>
+                <button type="button" aria-pressed="false">Travel insurance</button>
             </div>
-            <button type="button" class="arrow" id="day-next" aria-label="Next days">&rsaquo;</button>
-        </div>
-
-        <!-- Filter bar -->
-        <div class="filter-bar">
-            <label>Cabin: <select id="cabin"><option>All</option><option>Economy</option><option>Business</option></select></label>
-            <span>Filter:</span>
-            <div class="pills" id="filter-pills">
-                <button type="button" aria-pressed="false">Price</button>
-                <button type="button" aria-pressed="false">Time</button>
-                <button type="button" aria-pressed="false">Stops</button>
-                <button type="button" aria-pressed="false">Duration</button>
-                <button type="button" aria-pressed="false">Airline</button>
-            </div>
-            <button type="button" class="link-red link-btn" id="clear-all">Clear All</button>
-        </div>
-
-        <!-- Sort / promo / show -->
-        <div class="sort-bar">
-            <label>Sort: <select id="sort"><option value="rec">Recommended</option><option value="price">Lowest price</option><option value="time">Earliest departure</option></select></label>
-            <button type="button" class="promo"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span class="link-red">Add a Promo code</span></button>
-            <div class="show" id="show-toggle"><span>Show:</span>
-                <button type="button" class="active" aria-pressed="true">All Flights</button>
-                <button type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg> Rewards</button>
-            </div>
-        </div>
-
-        <!-- Feature 2: flight results with skeleton loaders -->
-        <section id="results" class="results">
-            <div id="flight-results" aria-live="polite">
-                <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
-            </div>
+            <form id="search-form" class="search-form">
+                <div class="sf-row">
+                    <div class="sf-field"><label for="from">Departure location</label><input id="from" value="SYD, Sydney (Kingsford Smith), Australia" readonly></div>
+                    <div class="sf-field"><label for="to">Arrival location</label><input id="to" value="MEL, Melbourne (Tullamarine), Australia" readonly></div>
+                    <div class="sf-field"><label for="dates">Travel dates</label><input id="dates" value="20 Nov 2026 - 27 Nov 2026" readonly></div>
+                </div>
+                <div class="sf-row2">
+                    <label class="sf-inline">Trip type
+                        <select><option>Return</option><option>One way</option></select>
+                    </label>
+                    <span>1 Adult</span>
+                    <label class="sf-inline"><input type="checkbox" class="switch"> Rewards</label>
+                    <button type="submit" class="btn btn-red">Search flights &rarr;</button>
+                </div>
+            </form>
+            <ul class="quick-links">
+                <li><a href="#contact">Manage booking</a></li>
+                <li><a class="proto-link" href="#">Use Flight Credit</a></li>
+                <li><a class="proto-link" href="#">Check-in</a></li>
+                <li><a class="proto-link" href="#">Flight status</a></li>
+                <li><a class="proto-link" href="#">Multi-city</a></li>
+                <li><a href="#deals">Round the world</a></li>
+            </ul>
         </section>
 
-        <!-- Feature 3: Express Checkout toggle -->
+        <!-- Feature 3: Express Checkout toggle (interactive component) -->
         <section class="controls-section">
             <div class="express-toggle-container">
                 <input type="checkbox" id="express-checkout">
@@ -101,17 +79,113 @@
             </div>
         </section>
 
-        <section id="ancillary-upsell" class="ancillary-section">
-            <h3>Enhance Your Trip</h3>
-            <div class="anc-grid">
-                <div class="ancillary-card"><img class="anc-photo" src="assets/icon-hotels.png" alt="" loading="lazy"><strong>Add Hotel</strong><span>+ $150/night</span></div>
-                <div class="ancillary-card"><img class="anc-photo" src="assets/car.svg" alt="" loading="lazy"><strong>Add Car Hire</strong><span>+ $65/day</span></div>
+        <!-- Feature 2: Flight results (CSS Grid) with skeleton loaders -->
+        <section class="flights-section" id="flights">
+            <h2>Select Departure Flight</h2>
+            <div class="grid-container" id="flight-results" aria-live="polite">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
             </div>
         </section>
 
-        <!-- Contact us form: validated in js/main.js (no data is sent anywhere) -->
+        <!-- Ancillary cross-sell (hidden by Express Checkout) -->
+        <section id="ancillary-upsell" class="ancillary-section">
+            <h2>Enhance Your Trip</h2>
+            <div class="grid-container">
+                <div class="ancillary-card">
+                    <img class="anc-photo" src="assets/icon-hotels.png" alt="" loading="lazy">
+                    <strong>Add Hotel</strong><span>+ $150/night</span>
+                </div>
+                <div class="ancillary-card">
+                    <img class="anc-photo" src="assets/car.svg" alt="" loading="lazy">
+                    <strong>Add Car Hire</strong><span>+ $65/day</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sale feature: red card + photo -->
+        <section class="sale">
+            <div class="sale-card">
+                <h2>International Red Tail Sale</h2>
+                <ul class="sale-list">
+                    <li><a href="#flights">Auckland (AKL)</a><strong>$380*</strong><small>Economy one way from</small></li>
+                    <li><a href="#flights">Honolulu (HNL)</a><strong>$2,550*</strong><small>Premium Economy return from</small></li>
+                    <li><a href="#flights">Christchurch (CHC)</a><strong>$750*</strong><small>Business one way from</small></li>
+                </ul>
+                <div class="btn-row">
+                    <a class="btn btn-white" href="#flights">Book Economy &rarr;</a>
+                    <a class="btn btn-ghost-white" href="#flights">Book Business &rarr;</a>
+                </div>
+            </div>
+            <img class="photo" src="assets/sale-gardens.jpg" alt="Supertree Grove walkway among tropical gardens" loading="lazy">
+        </section>
+        <p class="fineprint">* Sample sale prices for this prototype. Conditions apply.</p>
+
+        <!-- Flight deals -->
+        <section class="deals" id="deals">
+            <h2>Flight deals</h2>
+            <div class="deals-grid">
+                <article><img src="assets/deal-ballina.jpg" alt="Surfers at a Byron Bay beach" loading="lazy"><h3>Ballina (Byron)</h3><p>Economy one way from</p><strong class="price">$129<sup>*</sup></strong></article>
+                <article><img src="assets/deal-brisbane.jpg" alt="Brisbane skyline and river" loading="lazy"><h3>Brisbane</h3><p>Economy one way from</p><strong class="price">$165<sup>*</sup></strong></article>
+                <article><img src="assets/deal-melbourne.jpg" alt="Melbourne skyline and Princes Bridge" loading="lazy"><h3>Melbourne</h3><p>Economy one way from</p><strong class="price">$179<sup>*</sup></strong></article>
+            </div>
+            <a class="btn btn-red" href="#flights">See all flight deals &rarr;</a>
+        </section>
+
+        <!-- Discover more -->
+        <section class="discover" id="discover">
+            <h2>Discover more</h2>
+            <div class="chips" role="group" aria-label="Browse by">
+                <button type="button" class="active" aria-pressed="true">Featured</button>
+                <button type="button" aria-pressed="false">Earn points</button>
+                <button type="button" aria-pressed="false">Use points</button>
+            </div>
+            <div class="cards">
+                <article class="card wide">
+                    <div class="card-text"><h3>Gifts for all, points for you</h3><p>Earn bonus points with hundreds of brands through Qantas Shopping. Conditions apply.</p><a class="btn btn-outline" href="#discover">Shop now &rarr;</a></div>
+                    <img src="assets/promo-gifts.jpg" alt="Family opening gifts by a Christmas tree" loading="lazy">
+                </article>
+                <article class="card">
+                    <img src="assets/promo-malta.jpg" alt="Rooftop pool overlooking Valletta" loading="lazy">
+                    <div class="card-text"><h3>Make it Malta</h3><p>Stay somewhere special and earn points on every night.</p><a class="btn btn-red" href="#discover">Book now &rarr;</a></div>
+                </article>
+                <article class="card">
+                    <img src="assets/promo-economy.jpg" alt="Passenger relaxing in an Economy seat" loading="lazy">
+                    <div class="card-text"><h3>Qantas Economy</h3><p>Comfortable seats and more room to relax on selected routes.</p><a class="btn btn-red" href="#discover">Book now &rarr;</a></div>
+                </article>
+                <article class="card wide">
+                    <div class="card-text"><h3>Win a trip to France</h3><p>Shop select brands for extra entries. Terms and conditions apply.</p><a class="btn btn-outline" href="#discover">Shop now &rarr;</a></div>
+                    <img src="assets/promo-paris.jpg" alt="Paris balcony view of the Eiffel Tower" loading="lazy">
+                </article>
+            </div>
+        </section>
+
+        <!-- Business Rewards banner -->
+        <section class="business" id="business">
+            <div class="business-text">
+                <p>Business Rewards is the loyalty program rewarding Australian businesses. Enjoy flight savings and earn points on everyday business expenses.</p>
+                <div class="btn-row"><a class="btn btn-white" href="#business">Join today &rarr;</a><a class="btn btn-ghost-white" href="#business">Explore Business Rewards &rarr;</a></div>
+            </div>
+            <img src="assets/business.jpg" alt="Business traveller working on a laptop" loading="lazy">
+        </section>
+
+        <!-- Go beyond the skies -->
+        <section class="beyond" id="beyond">
+            <h2>Go beyond the skies</h2>
+            <ul>
+                <li><a href="#beyond"><img src="assets/icon-hotels.png" alt="" loading="lazy">Hotels &rarr;</a></li>
+                <li><a href="#beyond"><img src="assets/icon-holidays.png" alt="" loading="lazy">Holidays &rarr;</a></li>
+                <li><a href="#beyond"><img src="assets/icon-insurance.png" alt="" loading="lazy">Insurance &rarr;</a></li>
+                <li><a href="#beyond"><img src="assets/icon-shopping.png" alt="" loading="lazy">Shopping &rarr;</a></li>
+                <li><a href="#beyond"><img src="assets/icon-cards.png" alt="" loading="lazy">Credit cards &rarr;</a></li>
+                <li><a href="#beyond"><img src="assets/icon-wine.png" alt="" loading="lazy">Wine &rarr;</a></li>
+            </ul>
+        </section>
+
+        <!-- Contact us form: validated in js/home.js (no data is sent anywhere) -->
         <section id="contact" class="contact-section">
-            <h3>Contact us</h3>
+            <h2>Contact us</h2>
             <form id="contact-form" novalidate>
                 <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required><p class="error" id="name-error" role="alert"></p></div>
                 <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required><p class="error" id="email-error" role="alert"></p></div>
@@ -119,22 +193,26 @@
                     <select id="topic" name="topic" aria-describedby="topic-error" required><option value="">Choose a topic</option><option>Change a booking</option><option>Baggage</option><option>Feedback</option></select>
                     <p class="error" id="topic-error" role="alert"></p></div>
                 <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" aria-describedby="message-error" required></textarea><p class="error" id="message-error" role="alert"></p></div>
-                <button type="submit" class="btn-red">Send message</button>
+                <button type="submit" class="btn btn-red">Send message</button>
                 <p class="form-success" id="form-success" role="status"></p>
             </form>
         </section>
-        <p class="legal">Student prototype for UED100. Not affiliated with Qantas Airways. Flight data is sample data.</p>
     </main>
 
-    <!-- Bottom cart bar -->
-    <div class="about-panel" id="about-panel" hidden>Prices are per adult, in AUD, and are sample data for this prototype.</div>
-    <footer class="cart-bar">
-        <a class="start-again" href="home.html">&lsaquo; Start again</a>
-        <button type="button" class="about-tab" id="about-tab" aria-expanded="false" aria-controls="about-panel">About our prices &#8963;</button>
-        <div class="cart"><span aria-hidden="true">&#128722;</span> <strong id="cart-total">$0</strong> AUD</div>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="assets/qantas-logo.png" alt="Qantas Logo" width="120" loading="lazy">
+            <nav class="footer-cols" aria-label="Footer">
+                <div><h3>About us</h3><a class="proto-link" href="#">About Qantas</a><a class="proto-link" href="#">oneworld</a><a class="proto-link" href="#">News Room</a></div>
+                <div><h3>Qantas Group</h3><a class="proto-link" href="#">About Qantas Group</a><a class="proto-link" href="#">Careers</a></div>
+                <div><h3>Support</h3><a class="proto-link" href="#">Help &amp; support</a><a href="#contact">Contact us</a><a class="proto-link" href="#">Travel credits</a></div>
+                <div><h3>Qantas App</h3><a class="proto-link" href="#">Qantas App iOS</a><a class="proto-link" href="#">Qantas App Android</a></div>
+            </nav>
+            <p class="legal">Student prototype for UED100 Assessment 2. Not affiliated with Qantas Airways. Logo and images are used for educational purposes only.</p>
+        </div>
     </footer>
 
     <script src="js/common.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
 </body>
 </html>

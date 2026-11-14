@@ -33,7 +33,7 @@ document.getElementById('flight-results').addEventListener('click', (e) => {
 // Search form: show the results section and reload the flights
 document.getElementById('search-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    window.location.href = 'index.html'; // go to the flight results page
+    window.location.href = 'results.html'; // go to the flight results page
 });
 
 // Tabs and filter chips: one active button per group (visual state only in this prototype)

@@ -2,8 +2,8 @@
 
 Student prototype built for UED100 User Experience Design. Not affiliated with Qantas Airways. All flight data and prices are sample data.
 
-- **Repository:** `<paste your GitHub link here>`
-- **Wireframes / mockups (Figma):** `<paste your Figma link here>` (exported PNGs are in `docs/wireframes/`)
+- **Repository:** https://github.com/peterandh001-blip/UED100_Singh_P_Assessment2
+- **Wireframes / mockups (Figma):** https://www.figma.com/design/o447Yr2SmH4uaUm27C4Scl/Untitled?node-id=1-9409&t=f50xYJsKXvN6dyWB-1 (exported PNGs are in `docs/wireframes/`)
 - **Testing log:** `docs/testing-log.md`
 
 ## How to run

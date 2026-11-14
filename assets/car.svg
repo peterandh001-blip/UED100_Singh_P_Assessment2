@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" role="img" aria-label="Hire car illustration">
+  <rect width="200" height="100" fill="#fde8e8"/>
+  <path d="M30 66 L42 44 Q46 38 54 38 H128 Q136 38 142 46 L158 62 Q170 64 170 72 V76 H30Z" fill="#E40000"/>
+  <path d="M52 44 H88 V60 H44Z M94 44 H126 L142 60 H94Z" fill="#fff" opacity=".85"/>
+  <circle cx="62" cy="78" r="12" fill="#333"/><circle cx="62" cy="78" r="5" fill="#ddd"/>
+  <circle cx="140" cy="78" r="12" fill="#333"/><circle cx="140" cy="78" r="5" fill="#ddd"/>
+</svg>

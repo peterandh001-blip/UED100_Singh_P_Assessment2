@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flights | Qantas Booking Prototype</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Student UX prototype: compare Sydney to Melbourne flights, filter by price, time, stops, duration and airline, then enter passenger details.">
+    <title>Flights | Qantas Booking Prototype (Student Project)</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- Icon set reused with <use href="#id"> -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <svg class="sprite" aria-hidden="true" focusable="false">
         <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
         <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 19h18M4 14l16-5-2-3-6 3-5-2-1 1 3 3-5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
         <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></symbol>
@@ -18,21 +22,19 @@
 
     <!-- Feature 1: Sticky header with live fare summary (Flexbox) + responsive menu -->
     <header class="qantas-header sticky-header">
-        <a class="logo-container" href="index.html"><img src="assets/qantas-logo.png" alt="Qantas home" width="120"></a>
-        <nav aria-label="Flight Summary">
-            <ul class="flight-summary-flex">
-                <li>SYD to MEL</li>
-                <li id="summary-date">Fri 20 Nov</li>
-                <li class="price-total" id="summary-total">Total: $0</li>
-            </ul>
-        </nav>
+        <a class="logo-container" href="index.html"><img src="assets/qantas-logo.png" alt="Qantas booking prototype home" width="120" height="28"></a>
+        <ul class="flight-summary-flex" aria-label="Trip summary">
+            <li>SYD to MEL</li>
+            <li id="summary-date">Fri 20 Nov</li>
+            <li class="price-total" id="summary-total">Total: $0</li>
+        </ul>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-        <a class="btn-login proto-link" href="#">Log in</a>
         <nav class="main-nav" id="main-nav" aria-label="Main">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="#results">Flights</a></li>
                 <li><a href="#ancillary-upsell">Hotels &amp; cars</a></li>
+                <li><a href="#passenger">Passenger details</a></li>
                 <li><a href="#contact">Contact us</a></li>
             </ul>
         </nav>
@@ -42,97 +44,177 @@
         <h1>Flights</h1>
 
         <div class="route-title">
-            <span class="route-icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <span class="route-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg></span>
             <h2>Sydney (Kingsford Smith) to Melbourne (Tullamarine)</h2>
-            <a class="link-red" href="index.html#search">Change search <svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></a>
+            <a class="link-red" href="index.html#search">Change search <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg></a>
         </div>
 
         <!-- Date strip: choosing a day updates the header and reloads results -->
         <div class="day-wrap">
             <button type="button" class="arrow" id="day-prev" aria-label="Previous days">&lsaquo;</button>
-            <div class="day-strip" id="day-strip">
-                <button type="button" class="day" data-label="Tue 17 Nov" aria-pressed="false"><span>Tue 17 Nov</span><strong>$313</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Wed 18 Nov" aria-pressed="false"><span>Wed 18 Nov</span><strong>$332</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Thu 19 Nov" aria-pressed="false"><span>Thu 19 Nov</span><strong>$495</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day active" data-label="Fri 20 Nov" aria-pressed="true"><span>Fri 20 Nov</span><strong>$289</strong><em class="ft plus"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic Plus</em></button>
-                <button type="button" class="day" data-label="Sat 21 Nov" aria-pressed="false"><span>Sat 21 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
-                <button type="button" class="day" data-label="Sun 22 Nov" aria-pressed="false"><span>Sun 22 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
-                <button type="button" class="day" data-label="Mon 23 Nov" aria-pressed="false"><span>Mon 23 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Classic</em></button>
+            <div class="day-strip" id="day-strip" role="group" aria-label="Departure date">
+                <button type="button" class="day" data-label="Tue 17 Nov" data-price="313" aria-pressed="false"><span>Tue 17 Nov</span><strong>$313</strong><em class="ft plus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Wed 18 Nov" data-price="332" aria-pressed="false"><span>Wed 18 Nov</span><strong>$332</strong><em class="ft plus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Thu 19 Nov" data-price="495" aria-pressed="false"><span>Thu 19 Nov</span><strong>$495</strong><em class="ft plus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day active" data-label="Fri 20 Nov" data-price="289" aria-pressed="true"><span>Fri 20 Nov</span><strong>$289</strong><em class="ft plus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic Plus</em></button>
+                <button type="button" class="day" data-label="Sat 21 Nov" data-price="199" aria-pressed="false"><span>Sat 21 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic</em></button>
+                <button type="button" class="day" data-label="Sun 22 Nov" data-price="199" aria-pressed="false"><span>Sun 22 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic</em></button>
+                <button type="button" class="day" data-label="Mon 23 Nov" data-price="199" aria-pressed="false"><span>Mon 23 Nov</span><b class="lowest">LOWEST</b><strong>$199</strong><em class="ft"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>Classic</em></button>
             </div>
             <button type="button" class="arrow" id="day-next" aria-label="Next days">&rsaquo;</button>
         </div>
 
-        <!-- Filter bar -->
+        <!-- Filter bar: each pill opens a panel of working filter controls -->
         <div class="filter-bar">
-            <label>Cabin: <select id="cabin"><option>All</option><option>Economy</option><option>Business</option></select></label>
-            <span>Filter:</span>
-            <div class="pills" id="filter-pills">
-                <button type="button" aria-pressed="false">Price</button>
-                <button type="button" aria-pressed="false">Time</button>
-                <button type="button" aria-pressed="false">Stops</button>
-                <button type="button" aria-pressed="false">Duration</button>
-                <button type="button" aria-pressed="false">Airline</button>
+            <label>Cabin: <select id="cabin"><option value="all">All</option><option value="economy">Economy</option><option value="business">Business</option></select></label>
+            <span id="filter-label">Filter:</span>
+            <div class="pills" id="filter-pills" role="group" aria-labelledby="filter-label">
+                <button type="button" class="pill" data-filter="price" aria-expanded="false" aria-controls="panel-price">Price<span class="pill-value"></span></button>
+                <button type="button" class="pill" data-filter="time" aria-expanded="false" aria-controls="panel-time">Time<span class="pill-value"></span></button>
+                <button type="button" class="pill" data-filter="stops" aria-expanded="false" aria-controls="panel-stops">Stops<span class="pill-value"></span></button>
+                <button type="button" class="pill" data-filter="duration" aria-expanded="false" aria-controls="panel-duration">Duration<span class="pill-value"></span></button>
+                <button type="button" class="pill" data-filter="airline" aria-expanded="false" aria-controls="panel-airline">Airline<span class="pill-value"></span></button>
             </div>
             <button type="button" class="link-red link-btn" id="clear-all">Clear All</button>
         </div>
 
+        <div class="filter-panels" id="filter-panels">
+            <fieldset class="filter-panel" id="panel-price" hidden>
+                <legend>Lowest fare up to</legend>
+                <label><input type="radio" name="price" value="any" checked> Any price</label>
+                <label><input type="radio" name="price" value="250"> $250</label>
+                <label><input type="radio" name="price" value="350"> $350</label>
+                <label><input type="radio" name="price" value="500"> $500</label>
+                <button type="button" class="panel-done">Done</button>
+            </fieldset>
+            <fieldset class="filter-panel" id="panel-time" hidden>
+                <legend>Departure time</legend>
+                <label><input type="checkbox" name="time" value="morning"> Morning (before 12 pm)</label>
+                <label><input type="checkbox" name="time" value="afternoon"> Afternoon (12 pm to 6 pm)</label>
+                <label><input type="checkbox" name="time" value="evening"> Evening (after 6 pm)</label>
+                <button type="button" class="panel-done">Done</button>
+            </fieldset>
+            <fieldset class="filter-panel" id="panel-stops" hidden>
+                <legend>Stops</legend>
+                <label><input type="radio" name="stops" value="any" checked> Any number of stops</label>
+                <label><input type="radio" name="stops" value="nonstop"> Non-stop only</label>
+                <button type="button" class="panel-done">Done</button>
+            </fieldset>
+            <fieldset class="filter-panel" id="panel-duration" hidden>
+                <legend>Flight duration</legend>
+                <label><input type="radio" name="duration" value="any" checked> Any duration</label>
+                <label><input type="radio" name="duration" value="120"> Under 2 hours</label>
+                <button type="button" class="panel-done">Done</button>
+            </fieldset>
+            <fieldset class="filter-panel" id="panel-airline" hidden>
+                <legend>Airline</legend>
+                <label><input type="checkbox" name="airline" value="Qantas" checked> Qantas</label>
+                <label><input type="checkbox" name="airline" value="QantasLink" checked> QantasLink</label>
+                <label><input type="checkbox" name="airline" value="Jetstar" checked> Jetstar</label>
+                <button type="button" class="panel-done">Done</button>
+            </fieldset>
+        </div>
+
         <!-- Sort / promo / show -->
         <div class="sort-bar">
-            <label>Sort: <select id="sort"><option value="rec">Recommended</option><option value="price">Lowest price</option><option value="time">Earliest departure</option></select></label>
-            <button type="button" class="promo"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span class="link-red">Add a Promo code</span></button>
-            <div class="show" id="show-toggle"><span>Show:</span>
-                <button type="button" class="active" aria-pressed="true">All Flights</button>
-                <button type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg> Rewards</button>
+            <label>Sort: <select id="sort"><option value="rec">Recommended</option><option value="price">Lowest price</option><option value="time">Earliest departure</option><option value="duration">Shortest duration</option></select></label>
+            <div class="show" id="show-toggle" role="group" aria-labelledby="show-label"><span id="show-label">Show:</span>
+                <button type="button" class="active" data-show="all" aria-pressed="true">All Flights</button>
+                <button type="button" data-show="rewards" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg> Rewards</button>
             </div>
         </div>
 
         <!-- Feature 2: flight results with skeleton loaders -->
-        <section id="results" class="results">
-            <div id="flight-results" aria-live="polite">
-                <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <section id="results" class="results" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="visually-hidden" tabindex="-1">Flight results</h2>
+            <p id="results-status" class="results-status" role="status" aria-live="polite">Loading flights…</p>
+            <div id="flight-results" aria-busy="true">
+                <div class="skeleton-card" aria-hidden="true"></div><div class="skeleton-card" aria-hidden="true"></div><div class="skeleton-card" aria-hidden="true"></div>
             </div>
         </section>
 
         <!-- Feature 3: Express Checkout toggle -->
-        <section class="controls-section">
+        <section class="controls-section" aria-label="Express Checkout">
             <div class="express-toggle-container">
-                <input type="checkbox" id="express-checkout">
+                <input type="checkbox" id="express-checkout" role="switch" aria-controls="ancillary-upsell">
                 <label for="express-checkout"><strong>Express Checkout:</strong> Skip hotels &amp; car hire for faster booking.</label>
             </div>
         </section>
 
         <section id="ancillary-upsell" class="ancillary-section">
-            <h3>Enhance Your Trip</h3>
+            <h2>Enhance Your Trip</h2>
+            <p class="anc-note">Optional extras. Select a card to add or remove it.</p>
             <div class="anc-grid">
-                <div class="ancillary-card"><img class="anc-photo" src="assets/icon-hotels.png" alt="" loading="lazy"><strong>Add Hotel</strong><span>+ $150/night</span></div>
-                <div class="ancillary-card"><img class="anc-photo" src="assets/car.svg" alt="" loading="lazy"><strong>Add Car Hire</strong><span>+ $65/day</span></div>
+                <button type="button" class="ancillary-card" data-extra="hotel" data-price="150" aria-pressed="false" aria-label="Add Hotel, $150 for 1 night">
+                    <img class="anc-photo" src="assets/icon-hotels.png" alt="" width="39" height="60" loading="lazy">
+                    <strong>Add Hotel</strong><span>+ $150/night</span><span class="anc-badge" aria-hidden="true">&#10003; Added</span>
+                </button>
+                <button type="button" class="ancillary-card" data-extra="car" data-price="65" aria-pressed="false" aria-label="Add Car Hire, $65 for 1 day">
+                    <img class="anc-photo" src="assets/car.svg" alt="" width="120" height="60" loading="lazy">
+                    <strong>Add Car Hire</strong><span>+ $65/day</span><span class="anc-badge" aria-hidden="true">&#10003; Added</span>
+                </button>
             </div>
+            <p class="anc-note" id="extras-summary">No extras added. Choose Hotel, Car Hire, both or neither.</p>
         </section>
 
-        <!-- Contact us form: validated in js/main.js (no data is sent anywhere) -->
+        <!-- A3: Passenger details step. Validated in js/main.js; nothing is sent or stored. -->
+        <section id="passenger" class="passenger-section" aria-labelledby="passenger-heading">
+            <h2 id="passenger-heading">Passenger details</h2>
+            <p class="pax-fare" id="pax-fare">No fare selected yet. Choose a fare above first.</p>
+            <p class="error" id="pax-fare-error" role="alert"></p>
+            <form id="passenger-form" method="post" action="#passenger" novalidate>
+                <p class="form-note">All fields are required unless marked optional. Enter names exactly as they appear on the passenger&rsquo;s ID.</p>
+                <div class="field-grid">
+                    <div class="field field-sm"><label for="pax-title">Title</label>
+                        <select id="pax-title" name="title" autocomplete="honorific-prefix" aria-describedby="pax-title-error" required>
+                            <option value="">Choose</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Miss</option><option>Mx</option><option>Dr</option>
+                        </select><p class="error" id="pax-title-error"></p></div>
+                    <div class="field"><label for="pax-given">Given name(s)</label><input type="text" id="pax-given" name="givenName" autocomplete="given-name" maxlength="40" spellcheck="false" aria-describedby="pax-given-error" required><p class="error" id="pax-given-error"></p></div>
+                    <div class="field"><label for="pax-family">Family name</label><input type="text" id="pax-family" name="familyName" autocomplete="family-name" maxlength="40" spellcheck="false" aria-describedby="pax-family-error" required><p class="error" id="pax-family-error"></p></div>
+                    <div class="field"><label for="pax-dob">Date of birth</label><input type="date" id="pax-dob" name="dob" autocomplete="bday" min="1900-01-01" aria-describedby="pax-dob-error" required><p class="error" id="pax-dob-error"></p></div>
+                    <div class="field"><label for="pax-email">Email address</label><input type="email" id="pax-email" name="email" autocomplete="email" maxlength="254" spellcheck="false" aria-describedby="pax-email-hint pax-email-error" required><p class="hint" id="pax-email-hint">We&rsquo;ll send the itinerary here.</p><p class="error" id="pax-email-error"></p></div>
+                    <div class="field"><label for="pax-mobile">Mobile number</label><input type="tel" id="pax-mobile" name="mobile" autocomplete="tel" inputmode="tel" maxlength="16" aria-describedby="pax-mobile-hint pax-mobile-error" required><p class="hint" id="pax-mobile-hint">Australian mobile, e.g. 0412 345 678</p><p class="error" id="pax-mobile-error"></p></div>
+                    <div class="field"><label for="pax-ff">Frequent Flyer number <span class="optional">(optional)</span></label><input type="text" id="pax-ff" name="ffNumber" autocomplete="off" inputmode="numeric" maxlength="10" aria-describedby="pax-ff-error"><p class="error" id="pax-ff-error"></p></div>
+                </div>
+                <div class="field field-wide"><label for="pax-requests">Special requests <span class="optional">(optional)</span></label><textarea id="pax-requests" name="requests" rows="3" maxlength="200" aria-describedby="requests-count pax-requests-error"></textarea><p class="hint" id="requests-count">0 / 200</p><p class="error" id="pax-requests-error"></p></div>
+                <div class="field field-wide check-field"><input type="checkbox" id="pax-consent" name="consent" aria-describedby="pax-consent-error" required><label for="pax-consent">I confirm these details match the passenger&rsquo;s photo ID.</label><p class="error" id="pax-consent-error"></p></div>
+                <button type="submit" class="btn-red">Continue to review</button>
+                <p class="form-note">Payment is out of scope for this prototype, so no card details are collected.</p>
+            </form>
+            <section id="confirmation" class="confirmation" aria-live="polite" hidden></section>
+        </section>
+
+        <!-- Contact us form: validated in js/common.js (no data is sent anywhere) -->
         <section id="contact" class="contact-section">
-            <h3>Contact us</h3>
-            <form id="contact-form" novalidate>
-                <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required><p class="error" id="name-error" role="alert"></p></div>
-                <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required><p class="error" id="email-error" role="alert"></p></div>
+            <h2>Contact us</h2>
+            <form id="contact-form" method="post" action="#contact" novalidate>
+                <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-error" required><p class="error" id="name-error" role="alert"></p></div>
+                <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" aria-describedby="email-error" required><p class="error" id="email-error" role="alert"></p></div>
                 <div class="field"><label for="topic">What is your enquiry about?</label>
                     <select id="topic" name="topic" aria-describedby="topic-error" required><option value="">Choose a topic</option><option>Change a booking</option><option>Baggage</option><option>Feedback</option></select>
                     <p class="error" id="topic-error" role="alert"></p></div>
-                <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" aria-describedby="message-error" required></textarea><p class="error" id="message-error" role="alert"></p></div>
+                <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" maxlength="500" aria-describedby="message-error" required></textarea><p class="error" id="message-error" role="alert"></p></div>
                 <button type="submit" class="btn-red">Send message</button>
                 <p class="form-success" id="form-success" role="status"></p>
             </form>
         </section>
-        <p class="legal">Student prototype for UED100. Not affiliated with Qantas Airways. Flight data is sample data.</p>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="disclaimer"><strong>Student Prototype — Not Affiliated with Qantas.</strong> Built for UED100 User Experience Design (Torrens University Australia). Flights, prices and points are sample data. &ldquo;Qantas&rdquo; is a trademark of Qantas Airways Limited and is used only to identify the subject of this coursework.</p>
+            <p class="credits" id="media-credits"><strong>Media credits:</strong> the Qantas logo, photographs and category icons are &copy; Qantas Airways Limited, sourced from qantas.com and used for non-commercial academic prototyping only. The car illustration, UI icons and favicon are original. Full list in <code>README.md</code>.</p>
+            <nav aria-label="Footer"><a href="index.html">Home</a> <a href="#results">Flight results</a> <a href="#contact">Contact us</a></nav>
+        </div>
+    </footer>
 
     <!-- Bottom cart bar -->
     <div class="about-panel" id="about-panel" hidden>Prices are per adult, in AUD, and are sample data for this prototype.</div>
-    <footer class="cart-bar">
+    <div class="cart-bar" role="region" aria-label="Booking total">
         <a class="start-again" href="index.html">&lsaquo; Start again</a>
         <button type="button" class="about-tab" id="about-tab" aria-expanded="false" aria-controls="about-panel">About our prices &#8963;</button>
-        <div class="cart"><span aria-hidden="true">&#128722;</span> <strong id="cart-total">$0</strong> AUD</div>
-    </footer>
+        <div class="cart"><span class="cart-detail" id="cart-detail"></span> <span aria-hidden="true">&#128722;</span> <strong id="cart-total">$0</strong> AUD</div>
+    </div>
 
     <script src="js/common.js"></script>
     <script src="js/main.js"></script>

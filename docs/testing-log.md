@@ -122,16 +122,17 @@
 | Confirmation heading receives focus after submit | Pass |
 
 ## 7. Usability test sessions
-Full task scenarios, consent, metrics, and SUS calculations are recorded in the A3 Report Appendix.
+Full task scenarios, consent, metrics and SUS calculations for P1–P4 are recorded in the A3 Report Appendix.
 
 | Participant | Task 1 (Filter / Rewards) | Task 2 (Extras / Express) | Task 3 (Passenger form) | SUS (/100) | Key observation |
 |---|---|---|---|---|---|
 | P1 | Pass, ~60 s, 0 errors | Pass, 35 s, 0 errors | Pass, 40 s, 0 errors | 97.5 | Student, 18–24, mobile. "Satisfactory No Complaints Easy to Use" |
 | P2 | Pass, 30 s, 0 errors | Pass, 35 s, 0 errors | Pass, 50 s, 0 errors | 75.0 | Student, 18–24, mobile. No written comments |
 | P3 | Pass, 35 s, 0 errors | Pass, 47 s, 0 errors | Pass, 60 s, 0 errors | 67.5 | Occasional leisure traveller, 25–34, mobile. Rated complexity and need for support 3/5 |
+| P4 | Pass (minor hesitation), 10 s, 0 errors | Pass (minor hesitation), 10 s, 0 errors | Pass (minor hesitation), 10 s, 0 errors | 90.0 | Rarely books flights online, 18–24, mobile. "The system is amazing. It makes things easy to work with." Rated need for support and learning 3/5 |
 
-**Summary (30 Nov 2026, all on mobile phones):** 9/9 tasks completed (100%); mean time per task 43.6 s (self-estimated); 0 errors recorded; mean SUS **80.0** (range 67.5–97.5). Task means: T1 41.7 s, T2 39.0 s, T3 50.0 s (longest: the form sits below all results on mobile).
-**Source:** Google Sheet "UED100 Qantas Prototype — 5-Min Usability Test (Responses)". Verbal feedback during the sessions: participants did not expect to tap a price to book a flight (finding F1).
+**Summary (30 Nov 2026, all on mobile phones, 4 participants):** 12/12 tasks completed (100%; P4 with minor hesitation); 0 errors recorded; mean time per task 35.2 s (43.6 s excluding P4, whose 10 s estimates look like rough guesses); mean SUS **82.5** (range 67.5–97.5). Task means: T1 33.8 s, T2 31.8 s, T3 40.0 s (longest: the form sits below all results on mobile).
+**Source:** Google Sheet "UED100 Qantas Prototype — 5-Min Usability Test (Responses)". Verbal feedback during the sessions: P1 and P2 did not expect to tap a price to book a flight (finding F1). Participants opened the prototype via GitHub Pages (https://peterandh001-blip.github.io/UED100_Singh_P_Assessment2/), linked in the Google Form.
 
 ## 8. Changes made because of testing
 See `CHANGELOG.md` for all changes driven by A2 feedback and the security/accessibility audit. Additional refinements from testing:
